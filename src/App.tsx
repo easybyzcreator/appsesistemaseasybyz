@@ -3,59 +3,154 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
-import { LanguageProvider } from './LanguageContext';
-import Navbar from './components/Navbar';
-import HeroSection from './components/HeroSection';
-import ShowcaseSection from './components/ShowcaseSection';
-import BenefitsSection from './components/BenefitsSection';
-import BrandingAutonomySection from './components/BrandingAutonomySection';
-import PricingSection from './components/PricingSection';
-import FaqSection from './components/FaqSection';
-import ContactSection from './components/ContactSection';
-import AboutUsSection from './components/AboutUsSection';
-import Footer from './components/Footer';
+import React, { useState, useEffect } from 'react';
+import { PageView } from './types';
+import { HeaderNav } from './components/HeaderNav';
+import { HeroCarousel } from './components/HeroCarousel';
+import { SobrePreviewSection } from './components/SobrePreviewSection';
+import { SobrePage } from './components/SobrePage';
+import { ProdutosPreviewSection } from './components/ProdutosPreviewSection';
+import { ProdutosPage } from './components/ProdutosPage';
+import { DiferenciaisSection } from './components/DiferenciaisSection';
+import { GaleriaSection } from './components/GaleriaSection';
+import { AvaliacoesSection } from './components/AvaliacoesSection';
+import { Footer } from './components/Footer';
+import { OrcamentoPage } from './components/OrcamentoPage';
+import { OndeAtendemosPage } from './components/OndeAtendemosPage';
+import { NossosProdutosPage } from './components/NossosProdutosPage';
+import { BrandPrintPage } from './components/BrandPrintPage';
+import { ContatoPage } from './components/ContatoPage';
+import { AdminQrCodePage } from './components/AdminQrCodePage';
 
 export default function App() {
-  const [activeAppId, setActiveAppId] = useState<string>('easy-beauty');
+  const [currentPage, setCurrentPage] = useState<PageView>('home');
+  const [targetProductId, setTargetProductId] = useState<string | null>(null);
+  const [preselectedQuoteContext, setPreselectedQuoteContext] = useState<string | null>(null);
+
+  // Detect and handle hidden #/admin route via hash
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#/admin' || hash === '#admin') {
+        setCurrentPage('admin');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (hash === '' || hash === '#' || hash === '#/') {
+        setCurrentPage((prev) => (prev === 'admin' ? 'home' : prev));
+      }
+    };
+
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleNavigate = (page: PageView, contextOrProductId?: string) => {
+    if (page !== 'admin' && window.location.hash.includes('admin')) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+
+    if (page === 'parceiro') {
+      setPreselectedQuoteContext(contextOrProductId || null);
+      setCurrentPage('parceiro');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    setPreselectedQuoteContext(null);
+    setCurrentPage(page);
+
+    if (page === 'produtos' && contextOrProductId) {
+      setTargetProductId(contextOrProductId);
+      setTimeout(() => {
+        document.getElementById(`produto-${contextOrProductId}`)?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleExitAdmin = () => {
+    window.location.hash = '';
+    setCurrentPage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // If on hidden admin route (#/admin)
+  if (currentPage === 'admin') {
+    return <AdminQrCodePage onBackToHome={handleExitAdmin} />;
+  }
 
   return (
-    <LanguageProvider>
-      <div className="relative min-h-screen w-full overflow-x-hidden bg-[#030303] text-white selection:bg-[#10B981]/20 selection:text-[#10B981] antialiased">
-        {/* Floating Modern Header */}
-        <Navbar />
+    <div className="min-h-screen flex flex-col bg-stone-900 text-stone-100 font-sans selection:bg-amber-400 selection:text-amber-950">
+      
+      {/* Top Navigation Header (Zero mention or link to #/admin) */}
+      <HeaderNav
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+      />
 
-        {/* Hero Section styled like Apple scroll transitions */}
-        <HeroSection />
+      {/* Main Content Router */}
+      <main className="flex-1 w-full">
+        {currentPage === 'home' && (
+          <>
+            {/* Header Slides 1-4 with auto-play and vertical side dots */}
+            <HeroCarousel onNavigate={handleNavigate} />
 
-        {/* Main product visual showcases with real micro-interactive systems */}
-        <main className="relative z-10 w-full overflow-x-hidden">
-          
-          {/* Visual Product showcase with interactive cards */}
-          <ShowcaseSection activeTab={activeAppId} setActiveTab={setActiveAppId} />
+            {/* Image 5: Sobre preview */}
+            <SobrePreviewSection onNavigate={handleNavigate} />
 
-          {/* Core pillars + Interactive efficiency calculator in Portuguese/English */}
-          <BenefitsSection />
+            {/* Image 7: Soluções preview */}
+            <ProdutosPreviewSection onNavigate={handleNavigate} />
 
-          {/* Branding & Autonomy Section */}
-          <BrandingAutonomySection />
+            {/* Image 9: Diferenciais */}
+            <DiferenciaisSection />
 
-          {/* Pricing & Fair Transparency Section */}
-          <PricingSection />
+            {/* Galeria de Fotos */}
+            <GaleriaSection />
 
-          {/* Interactive FAQ Section */}
-          <FaqSection />
+            {/* Avaliações de Clientes no Google */}
+            <AvaliacoesSection />
+          </>
+        )}
 
-          {/* Glassmorphic budget request custom form and contact list */}
-          <ContactSection selectedAppId={activeAppId} setSelectedAppId={setActiveAppId} />
-          
-          {/* About Us section positioned immediately before the footer */}
-          <AboutUsSection />
-          
-          {/* Premium elegant bottom footer */}
-          <Footer />
-        </main>
-      </div>
-    </LanguageProvider>
+        {currentPage === 'sobre' && (
+          <SobrePage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'produtos' && (
+          <ProdutosPage onNavigate={handleNavigate} targetProductId={targetProductId} />
+        )}
+
+        {currentPage === 'nossos-produtos' && (
+          <NossosProdutosPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'brand-print' && (
+          <BrandPrintPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'parceiro' && (
+          <OrcamentoPage
+            onNavigate={handleNavigate}
+            preselectedContext={preselectedQuoteContext}
+          />
+        )}
+
+        {currentPage === 'onde-encontrar' && (
+          <OndeAtendemosPage onNavigate={handleNavigate} />
+        )}
+
+        {currentPage === 'contato' && (
+          <ContatoPage onNavigate={handleNavigate} />
+        )}
+      </main>
+
+      {/* Footer */}
+      <Footer
+        onNavigate={handleNavigate}
+      />
+
+    </div>
   );
 }
+

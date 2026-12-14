@@ -1,35 +1,57 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+export type PageView = 'home' | 'sobre' | 'produtos' | 'nossos-produtos' | 'brand-print' | 'parceiro' | 'onde-encontrar' | 'contato' | 'admin';
 
-export interface ShowcaseApp {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  iconName: string; // Used to map to Lucide icons dynamically
-  features: string[];
-  mockupType: 'calendar' | 'dashboard' | 'menu' | 'barber' | 'travel';
-  stats: {
-    label: string;
-    value: string;
-  };
+export type Language = 'PT' | 'EN' | 'ES';
+
+export interface HeaderSlide {
+  id: number;
+  scriptHeading: string;
+  subtitle: string;
+  scriptColor?: string;
+  subtitleColor?: string;
+  bgImage: string;
+  buttonText: string;
+  buttonTarget: PageView;
+  align?: 'left' | 'center' | 'right';
 }
 
-export interface Benefit {
+export interface SolutionSpecRow {
+  label: string;
+  included: string;
+  benefit: string;
+}
+
+export interface ProductItem {
+  id: string;
+  name: string;
+  subname: string;
+  badgeLabel: string;
+  badgeColor: string;
+  deliveryTag: string;
+  idealFor: string;
+  description: string;
+  highlightFeature?: string;
+  accentColor: string;
+  includedStack: string;
+  paymentAdvantage: string;
+  featured?: boolean;
+  imageUrl?: string;
+  secondaryImageUrl?: string;
+  packageGraphic: {
+    badgeBg: string;
+    badgeText: string;
+    badgeLabel: string;
+    highlightDetail: string;
+  };
+  specs: SolutionSpecRow[];
+}
+
+export interface DifferentialItem {
   id: string;
   title: string;
   description: string;
-  iconName: string;
-  badge: string;
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  business: string;
-  quote: string;
-  avatar: string;
-  impactResult: string;
+  image?: string;
+  doodleRays?: boolean;
+  subtitle?: string;
+  iconName?: 'heart' | 'leaf' | 'sparkles' | 'award';
+  accentColor?: string;
 }

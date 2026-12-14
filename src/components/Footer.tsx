@@ -1,95 +1,202 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import React from 'react';
+import { BrandLogo } from './common/BrandLogo';
+import { BRAND_INFO } from '../data/mockData';
+import { PageView } from '../types';
+import { Globe, Mail, Instagram, Facebook, MessageCircle, Heart } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
-import { Instagram, Facebook, MessageCircle } from 'lucide-react';
-import { useLanguage } from '../LanguageContext';
+interface FooterProps {
+  onNavigate: (page: PageView) => void;
+}
 
-export default function Footer() {
-  const { t } = useLanguage();
-  const footerStrings = t('footer');
-  const contactStrings = t('contact');
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const { language, t } = useLanguage();
+
+  const whatsappGreetings = {
+    PT: 'Oi Pati, estava navegando no site da Easy Byz Creator e gostaria de saber mais sobre as soluções para o meu negócio!',
+    EN: 'Hi Pati, I was browsing the Easy Byz Creator website and would like to know more about custom solutions for my business!',
+    ES: 'Hola Pati, estaba navegando por el sitio web de Easy Byz Creator y me gustaría saber más sobre las soluciones para mi negocio!',
+  };
+  const whatsappHref = `${BRAND_INFO.whatsapp}?text=${encodeURIComponent(whatsappGreetings[language] || whatsappGreetings.PT)}`;
 
   return (
-    <footer className="relative bg-[#030303] border-t border-white/5 py-12 px-6 md:px-12 md:py-16 overflow-hidden">
-      {/* Soft background light */}
-      <div className="absolute bottom-0 right-0 w-[400px] h-[200px] bg-[#10B981]/3 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-stretch justify-between gap-10 relative z-10">
+    <footer className="w-full bg-stone-950 text-stone-300 py-12 border-t border-white/10 select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
-        {/* Lado Esquerdo: Logo oficial da empresa e direitos autorais */}
-        <div className="flex flex-col justify-between items-center md:items-start md:max-w-xs gap-4 text-center md:text-left">
-          <div>
-            <a 
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="inline-block group cursor-pointer"
-            >
-              <img 
-                src="/assets/logo-easybyz.png" 
-                alt="Easy Byz Creator Logo" 
-                className="h-10 w-auto object-contain opacity-90 group-hover:opacity-100 transition-all duration-300" 
-              />
-            </a>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 items-center md:items-start text-center md:text-left">
+          
+          {/* Brand Info - all-white transparent logo */}
+          <div className="md:col-span-1 flex flex-col items-center md:items-start">
+            <BrandLogo size="md" whiteOnDark={true} onClick={() => onNavigate('home')} />
+            <div className="mt-3 text-xs leading-relaxed max-w-xs text-stone-300">
+              <p className="font-brand font-bold text-amber-200/90 mb-1">
+                {t.footer.sloganTitle}
+              </p>
+              <p className="text-stone-400">
+                {t.footer.sloganDesc}
+              </p>
+            </div>
           </div>
-          <p className="text-[11px] text-gray-500 font-mono leading-relaxed mt-2 select-none">
-            {footerStrings.rights}
+
+          {/* Navigation Links */}
+          <div className="md:col-span-1">
+            <h4 className="font-brand font-black text-xs uppercase tracking-wider text-[#de8a27] mb-3">
+              {t.footer.navigation}
+            </h4>
+            <ul className="space-y-2 text-xs font-semibold text-stone-300">
+              <li>
+                <button
+                  onClick={() => onNavigate('home')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.home}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('sobre')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.about}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('produtos')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.products}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('nossos-produtos')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.nossosProdutos}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('brand-print')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.brandPrint}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('contato')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.contact}
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Institutional / Quote & Global Reach */}
+          <div className="md:col-span-1">
+            <h4 className="font-brand font-black text-xs uppercase tracking-wider text-[#de8a27] mb-3">
+              {t.modals.partnerTitle}
+            </h4>
+            <ul className="space-y-2 text-xs font-semibold text-stone-300">
+              <li>
+                <button
+                  onClick={() => onNavigate('parceiro')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.partner}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('onde-encontrar')}
+                  className="hover:text-[#de8a27] transition cursor-pointer"
+                >
+                  {t.nav.whereToFind}
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Social & Global Presence */}
+          <div className="md:col-span-1 flex flex-col items-center md:items-start">
+            <h4 className="font-brand font-black text-xs uppercase tracking-wider text-[#de8a27] mb-3">
+              {t.footer.social}
+            </h4>
+            <div className="flex items-center gap-2.5 mb-4">
+              <a
+                href={BRAND_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={BRAND_INFO.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="WhatsApp"
+                title={BRAND_INFO.phone}
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${BRAND_INFO.email}`}
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="Email"
+                title={BRAND_INFO.email}
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href={BRAND_INFO.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="Website"
+                title="links-easybyzcreator.vercel.app"
+              >
+                <Globe className="w-4 h-4" />
+              </a>
+            </div>
+            <div className="text-[11px] text-stone-400 space-y-0.5">
+              <p className="font-bold text-[#de8a27] tracking-wider uppercase text-[10px]">
+                {t.footer.distributedBy}
+              </p>
+              <p className="font-semibold text-stone-200">{BRAND_INFO.name}</p>
+              <p>{BRAND_INFO.city}</p>
+              <p className="text-stone-400">{BRAND_INFO.email}</p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom Legal bar */}
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-400 gap-3">
+          <p>© {new Date().getFullYear()} {BRAND_INFO.name}. {t.footer.rights}</p>
+
+          <p className="flex items-center gap-1 text-stone-400">
+            {t.footer.madeWithLove} <Heart className="w-3 h-3 text-[#de8a27] fill-[#de8a27] inline" />
           </p>
-        </div>
-
-        {/* Centro: Redes Sociais Elegantes */}
-        <div className="flex flex-col items-center justify-center gap-3">
-          <div className="flex items-center gap-4">
-            <a 
-              href="https://www.instagram.com/apps.easybyzcreator/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="w-10 h-10 rounded-full border border-white/5 bg-white/2 flex items-center justify-center text-gray-400 hover:text-[#00f0ff] hover:border-[#00f0ff]/50 hover:shadow-[0_0_15px_rgba(0,240,255,0.25)] transition-all duration-300"
-            >
-              <Instagram size={18} />
-            </a>
-            <a 
-              href="https://www.facebook.com/apps.easybyzcreator" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              className="w-10 h-10 rounded-full border border-white/5 bg-white/2 flex items-center justify-center text-gray-400 hover:text-[#10B981] hover:border-[#10B981]/50 hover:shadow-[0_0_15px_rgba(16,185,129,0.25)] transition-all duration-300"
-            >
-              <Facebook size={18} />
-            </a>
-            <a 
-              href="https://wa.me/18038889018" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="w-10 h-10 rounded-full border border-white/5 bg-white/2 flex items-center justify-center text-gray-400 hover:text-[#25D366] hover:border-[#25D366]/50 hover:shadow-[0_0_15px_rgba(37,211,102,0.25)] transition-all duration-300"
-            >
-              <MessageCircle size={18} />
-            </a>
-          </div>
-        </div>
-
-        {/* Lado Direito: Bloco de Contato em Destaque & Links de Políticas */}
-        <div className="flex flex-col justify-center items-center md:items-end gap-6 text-center md:text-right">
-          <div>
-            <span className="text-[10px] font-mono font-bold tracking-[0.2em] text-[#10B981] uppercase block mb-1">
-              {contactStrings.supportTitle}
-            </span>
-            <a 
-              href="mailto:contato@easybyzcreator.com"
-              className="text-base sm:text-lg font-display font-black tracking-tight text-[#00f0ff] hover:text-[#10B981] hover:shadow-[0_0_10px_rgba(0,240,255,0.1)] transition-colors duration-300"
-            >
-              contato@easybyzcreator.com
-            </a>
-          </div>
         </div>
 
       </div>
     </footer>
   );
-}
+};
