@@ -22,12 +22,24 @@ import { BrandPrintPage } from './components/BrandPrintPage';
 import { ContatoPage } from './components/ContatoPage';
 import { AdminQrCodePage } from './components/AdminQrCodePage';
 
+const isNossosProdutosPath = (pathname: string): boolean => {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase();
+  return clean === '/nossosprodutos' || clean === '/nossos-produtos';
+};
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageView>('home');
+  const [currentPage, setCurrentPage] = useState<PageView>(() => {
+    if (typeof window !== 'undefined') {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#/admin' || hash === '#admin') return 'admin';
+      if (isNossosProdutosPath(window.location.pathname)) return 'nossos-produtos';
+    }
+    return 'home';
+  });
   const [targetProductId, setTargetProductId] = useState<string | null>(null);
   const [preselectedQuoteContext, setPreselectedQuoteContext] = useState<string | null>(null);
 
-  // Detect and handle hidden #/admin route via hash
+  // Detect and handle hidden #/admin route via hash and /nossosprodutos direct route via history
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.toLowerCase();
@@ -35,18 +47,46 @@ export default function App() {
         setCurrentPage('admin');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (hash === '' || hash === '#' || hash === '#/') {
-        setCurrentPage((prev) => (prev === 'admin' ? 'home' : prev));
+        setCurrentPage((prev) =>
+          prev === 'admin'
+            ? isNossosProdutosPath(window.location.pathname)
+              ? 'nossos-produtos'
+              : 'home'
+            : prev
+        );
       }
+    };
+
+    const handlePopState = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#/admin' || hash === '#admin') {
+        setCurrentPage('admin');
+        return;
+      }
+      setCurrentPage(isNossosProdutosPath(window.location.pathname) ? 'nossos-produtos' : 'home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
   const handleNavigate = (page: PageView, contextOrProductId?: string) => {
     if (page !== 'admin' && window.location.hash.includes('admin')) {
       window.history.replaceState(null, '', window.location.pathname);
+    }
+
+    if (page === 'nossos-produtos') {
+      if (window.location.pathname !== '/nossosprodutos') {
+        window.history.pushState(null, '', '/nossosprodutos');
+      }
+    } else if (page !== 'admin' && window.location.pathname !== '/') {
+      window.history.pushState(null, '', '/');
     }
 
     if (page === 'parceiro') {
@@ -70,7 +110,7 @@ export default function App() {
   };
 
   const handleExitAdmin = () => {
-    window.location.hash = '';
+    window.history.replaceState(null, '', '/');
     setCurrentPage('home');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
