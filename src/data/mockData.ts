@@ -77,7 +77,7 @@ export const BRAND_INFO = {
   slogan: "Software sob medida para micro e pequenos negócios",
   subSlogan: "EUA · Brasil · Portugal · Austrália",
   logoUrl: "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20easy%20byz%20-%20fundo%20transparente.png",
-  pwaIcon: "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20ebc%20pwa.png",
+  pwaIcon: "https://raw.githubusercontent.com/easybyzcreator/imagens/4e480b445e8f542108f1a20bacb04b89c03d6906/logo%20easy%20byz%20laranja.webp",
   founderImageUrl: "https://raw.githubusercontent.com/easybyzcreator/imagens/8a7890242a8d8be320ebb181a2cdbdc53086b479/pati%20ebc.png",
   since: "Global",
   city: "Estados Unidos · Brasil · Portugal · Austrália",
@@ -88,6 +88,7 @@ export const BRAND_INFO = {
   whatsapp: "https://wa.me/18038889018",
   instagram: "https://www.instagram.com/apps.easybyzcreator/",
   facebook: "https://www.facebook.com/apps.easybyzcreator",
+  youtube: "https://www.youtube.com/@easybyzcreator",
   email: "contato@easybyzcreator.com",
   address: "Estados Unidos · Brasil · Portugal · Austrália",
 };

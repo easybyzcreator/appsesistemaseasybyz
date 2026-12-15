@@ -10,15 +10,15 @@
   "theme_color": "#de8a27",
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20ebc%20pwa.png",
+      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/4e480b445e8f542108f1a20bacb04b89c03d6906/logo%20easy%20byz%20laranja.webp",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/webp",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/3906a52a605b219753779f3a02d08db05c3b1164/logo%20ebc%20pwa.png",
+      "src": "https://raw.githubusercontent.com/easybyzcreator/imagens/4e480b445e8f542108f1a20bacb04b89c03d6906/logo%20easy%20byz%20laranja.webp",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]

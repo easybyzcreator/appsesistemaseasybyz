@@ -2,7 +2,7 @@ import React from 'react';
 import { BrandLogo } from './common/BrandLogo';
 import { BRAND_INFO } from '../data/mockData';
 import { PageView } from '../types';
-import { Globe, Mail, Instagram, Facebook, MessageCircle, Heart } from 'lucide-react';
+import { Globe, Mail, Instagram, Facebook, Youtube, MessageCircle, Heart } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FooterProps {
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <h4 className="font-brand font-black text-xs uppercase tracking-wider text-[#de8a27] mb-3">
               {t.footer.social}
             </h4>
-            <div className="flex items-center gap-2.5 mb-4">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5 mb-4">
               <a
                 href={BRAND_INFO.instagram}
                 target="_blank"
@@ -145,6 +145,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 title="Facebook"
               >
                 <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href={BRAND_INFO.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2 rounded-full bg-stone-900 text-stone-300 hover:text-[#de8a27] hover:bg-stone-800 transition"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <Youtube className="w-4 h-4" />
               </a>
               <a
                 href={whatsappHref}
