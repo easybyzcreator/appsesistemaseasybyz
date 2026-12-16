@@ -45,6 +45,16 @@ const GOOGLE_REVIEWS: GoogleReviewItem[] = [
     author: 'Rhuana',
     text: 'A Patrícia oferece serviços com excelência. Cada detalhe é ouvido e considerado importante. Estou muito satisfeita com os seus serviços. Super indico principalmente, se você busca por uma profissional que oferece serviços que vão te ajudar de verdade.',
   },
+  {
+    id: 'miria-paula',
+    author: 'Miria Paula Trindade Muniz',
+    text: 'Espetacular, não poderia deixar de agradecer a querida Patricia, foi de um profissionalismo fora do comum, muito atenciosamente, paciente, domina muito o assunto, nós dá dicas valiossissimas, super indico',
+  },
+  {
+    id: 'valquiria-santos',
+    author: 'Valquiria Andresa Beato Santos',
+    text: 'Só tenho gratidão pelo trabalho da Pati! Uma profissional extremamente competente, dedicada, atenciosa e comprometida, que conseguiu transformar minhas ideias em realidade com o desenvolvimento do aplicativo da NutriMarmitas. O resultado ficou maravilhoso! Um aplicativo bonito, funcional, intuitivo e que facilitou muito minha rotina como empreendedora, além de proporcionar uma excelente experiência aos meus clientes.',
+  },
 ];
 
 const MORE_REVIEWS_URL =
